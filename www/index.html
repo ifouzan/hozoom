@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<!-- saved from url=(0070)file:///C:/Users/ifouz/Desktop/seasons_anwa_install_package/index.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1021">
+  <meta name="description" content="تطبيق فصول السنة الأربعة والدرور والأنواء الفلكية الـ 28 مع العد التنازلي المباشر والأمثال الشعبية العربية">
+  <title>فصول السنة والدرور والأنواء الفلكية</title>
+  <link rel="manifest" href="file:///C:/Users/ifouz/Desktop/seasons_anwa_install_package/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #070b18;
+      --bg-secondary: #0e152b;
+      --card-bg: rgba(18, 27, 54, 0.78);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #f4f7ff;
+      --text-secondary: #a8b5d6;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --gold: #fbbf24;
+      --success: #34d399;
+      --glow-1: rgba(56, 189, 248, 0.16);
+      --glow-2: rgba(168, 85, 247, 0.14);
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    body[data-theme="spring"] {
+      --accent: #34d399;
+      --accent-2: #a3e635;
+      --glow-1: rgba(52, 211, 153, 0.18);
+      --glow-2: rgba(163, 230, 53, 0.12);
+    }
+
+    body[data-theme="summer"] {
+      --accent: #f59e0b;
+      --accent-2: #ef4444;
+      --glow-1: rgba(245, 158, 11, 0.18);
+      --glow-2: rgba(239, 68, 68, 0.14);
+    }
+
+    body[data-theme="autumn"] {
+      --accent: #fb923c;
+      --accent-2: #d97706;
+      --glow-1: rgba(251, 146, 60, 0.18);
+      --glow-2: rgba(217, 119, 6, 0.13);
+    }
+
+    body[data-theme="winter"] {
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --glow-1: rgba(56, 189, 248, 0.2);
+      --glow-2: rgba(129, 140, 248, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.5s ease;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, var(--glow-1), transparent 45%),
+        radial-gradient(circle at 85% 25%, var(--glow-2), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.08), transparent 55%),
+        linear-gradient(180deg, #060913 0%, #0b1124 55%, #070b18 100%);
+      transition: background 0.6s ease;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 90px 80px, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 160px 40px, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 240px 130px, rgba(255,255,255,0.35), transparent);
+      background-size: 280px 180px;
+      opacity: 0.55;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 72px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(16, 25, 52, 0.9), rgba(11, 17, 36, 0.85));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 780px;
+    }
+
+    .theme-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn:hover, .theme-btn.active {
+      background: var(--accent);
+      color: #050814;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .live-tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .tracker-card {
+      background: rgba(8, 13, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .tracker-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .tracker-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .tracker-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .countdown-mono {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060913;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      background: rgba(6, 10, 22, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.active, .pill-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card.active-now {
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.22);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .badge.active-badge {
+      background: var(--gold);
+      color: #080c18;
+    }
+
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .countdown-box {
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .days-pill {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .proverb-quote {
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.07);
+      border-right: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #0e162e;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .detail-block {
+      margin-bottom: 14px;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body data-theme="winter">
+  <div class="ambient-bg"></div>
+  <div class="stars"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>موسوعة فصول السنة والدرور والأنواء الفلكية</h1>
+          <p class="subtitle">متابعة حية للفصول الأربعة، والدرور الموسمية، والأنواء الفلكية الـ 28 مع مواعيد الدخول والعد التنازلي المباشر والأمثال العربية المأثورة.</p>
+        </div>
+        <div class="theme-switcher" aria-label="تغيير إضاءة الفصول">
+          <button class="theme-btn" data-theme="spring">الربيع</button>
+          <button class="theme-btn" data-theme="summer">الصيف</button>
+          <button class="theme-btn" data-theme="autumn">الخريف</button>
+          <button class="theme-btn active" data-theme="winter">الشتاء</button>
+        </div>
+      </div>
+
+      <div class="live-tracker-grid" id="liveTracker">
+        <div class="tracker-card">
+          <div class="tracker-label">النوء النشط حالياً</div>
+          <div class="tracker-value">نوء الإكليل</div>
+          <div class="tracker-sub">ينتهي خلال: <span class="countdown-mono">5ي : 12س : 07د : 50ث</span></div>
+        </div>
+        <div class="tracker-card">
+          <div class="tracker-label">النوء القادم</div>
+          <div class="tracker-value">نوء القلب (٢٠ ديسمبر)</div>
+          <div class="tracker-sub">متبقي للدخول: <span class="countdown-mono">5ي : 12س : 07د : 50ث</span> (6 يوم)</div>
+        </div>
+        <div class="tracker-card">
+          <div class="tracker-label">العد التنازلي لدخول الشبط</div>
+          <div class="tracker-value">١٦ يناير</div>
+          <div class="tracker-sub">متبقي للدخول: <span class="countdown-mono">32ي : 12س : 07د : 50ث</span> (33 يوم)</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="anwa">الأنواء الفلكية (28)</button>
+      <button class="tab-btn" data-tab="durur">الدرور الموسمية (12)</button>
+      <button class="tab-btn" data-tab="seasons">فصول السنة (4)</button>
+      <button class="tab-btn" data-tab="proverbs">أمثال ومأثورات العرب</button>
+    </nav>
+
+    <div class="controls-bar" id="controlsBar">
+      <input type="search" id="searchInput" class="search-box" placeholder="ابحث باسم النوء أو الدر أو المثل الشعبي أو الظاهرة المناخية...">
+      <div class="filter-pills" id="seasonFilters">
+        <button class="pill-btn active" data-season="all">كل الفصول</button>
+        <button class="pill-btn" data-season="winter">الشتاء</button>
+        <button class="pill-btn" data-season="spring">الربيع</button>
+        <button class="pill-btn" data-season="summer">الصيف</button>
+        <button class="pill-btn" data-season="autumn">الخريف</button>
+      </div>
+    </div>
+
+    <main>
+      <section id="tab-anwa">
+        <h2 class="section-title">الأنواء الفلكية الثمانية والعشرون ومواعيد دخولها</h2>
+        <div class="grid-cards" id="anwaGrid">
+          <article class="card active-now" data-naw="الإكليل">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الإكليل</h3>
+                <span class="badge active-badge">نشط الآن</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٧ ديسمبر</strong> — النهاية: <strong>٢٠ ديسمبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي على انتهائه: <span class="countdown-mono">5ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">6 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع الإكليل؛ هاجت الفحول، وشالت الشول، وأنفقت الخيل.»</div>
+          </article>
+        
+          <article class="card " data-naw="القلب">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء القلب</h3>
+                <span class="badge ">الشتاء</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٠ ديسمبر</strong> — النهاية: <strong>٢ يناير</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">5ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">6 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع القلب؛ حال الكلب، وكثر الكرب، وامتنع الشرب.»</div>
+          </article>
+        
+          <article class="card " data-naw="الشولة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الشولة</h3>
+                <span class="badge ">الشتاء</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢ يناير</strong> — النهاية: <strong>١٥ يناير</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">18ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">19 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الشولة؛ طال الليل في كل دولة، وعجّت منها الإبل جولة.»</div>
+          </article>
+        
+          <article class="card " data-naw="النعايم">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء النعايم</h3>
+                <span class="badge ">الشتاء</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١٥ يناير</strong> — النهاية: <strong>٢٨ يناير</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">31ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">32 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت النعايم؛ ابيضّت البهائم من الصقيع، وقصر النهار.»</div>
+          </article>
+        
+          <article class="card " data-naw="البلدة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء البلدة</h3>
+                <span class="badge ">الشتاء</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٨ يناير</strong> — النهاية: <strong>١٠ فبراير</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">44ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">45 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت البلدة؛ أكلت الجعدة، وقامت القعدة.»</div>
+          </article>
+        
+          <article class="card " data-naw="سعد الذابح">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء سعد الذابح</h3>
+                <span class="badge ">الشتاء</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١٠ فبراير</strong> — النهاية: <strong>٢٣ فبراير</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">57ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">58 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع سعد الذابح؛ حمى أهله النابح، ونبه السارح.»</div>
+          </article>
+        
+          <article class="card " data-naw="سعد بلع">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء سعد بلع</h3>
+                <span class="badge ">الشتاء</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٣ فبراير</strong> — النهاية: <strong>٨ مارس</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">70ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">71 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع سعد بلع؛ لم يبق في الأرض شيء إلا ابتلع.»</div>
+          </article>
+        
+          <article class="card " data-naw="سعد السعود">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء سعد السعود</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٨ مارس</strong> — النهاية: <strong>٢١ مارس</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">83ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">84 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع سعد السعود؛ لانت الجلود، وذاب كل جليد، وفرح كل سعيد.»</div>
+          </article>
+        
+          <article class="card " data-naw="سعد الأخبية">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء سعد الأخبية</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢١ مارس</strong> — النهاية: <strong>٣ أبريل</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">96ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">97 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع سعد الأخبية؛ خرجت الحيات من الأجبية.»</div>
+          </article>
+        
+          <article class="card " data-naw="المقدم">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء المقدم</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٣ أبريل</strong> — النهاية: <strong>١٦ أبريل</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">109ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">110 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع المقدم؛ كثر في البادية المقدم.»</div>
+          </article>
+        
+          <article class="card " data-naw="المؤخر">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء المؤخر</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١٦ أبريل</strong> — النهاية: <strong>٢٩ أبريل</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">122ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">123 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع المؤخر؛ تأخر من كان متأخراً.»</div>
+          </article>
+        
+          <article class="card " data-naw="الرشا">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الرشا</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٩ أبريل</strong> — النهاية: <strong>١٢ مايو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">135ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">136 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع الرشا؛ مدّت النخلة الحشا.»</div>
+          </article>
+        
+          <article class="card " data-naw="الشرطين">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الشرطين</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١٢ مايو</strong> — النهاية: <strong>٢٥ مايو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">148ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">149 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع الشرطان؛ طاب الزمان، وأمن الإنسان.»</div>
+          </article>
+        
+          <article class="card " data-naw="البطين">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء البطين</h3>
+                <span class="badge ">الربيع</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٥ مايو</strong> — النهاية: <strong>٧ يونيو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">161ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">162 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع البطين؛ اشتد الحر والأنين.»</div>
+          </article>
+        
+          <article class="card " data-naw="الثريا">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الثريا</h3>
+                <span class="badge ">الصيف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٧ يونيو</strong> — النهاية: <strong>٢٠ يونيو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">174ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">175 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الثريا؛ لم يبق في الأرض عود أخضر إلا ذوى.»</div>
+          </article>
+        
+          <article class="card " data-naw="الدبران">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الدبران</h3>
+                <span class="badge ">الصيف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٠ يونيو</strong> — النهاية: <strong>٣ يوليو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">187ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">188 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع الدبران؛ توقدت الحصى بالظهران.»</div>
+          </article>
+        
+          <article class="card " data-naw="الهقعة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الهقعة</h3>
+                <span class="badge ">الصيف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٣ يوليو</strong> — النهاية: <strong>١٦ يوليو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">200ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">201 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الهقعة؛ هبّت الرياح اللفّاعة.»</div>
+          </article>
+        
+          <article class="card " data-naw="الهنعة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الهنعة</h3>
+                <span class="badge ">الصيف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١٦ يوليو</strong> — النهاية: <strong>٢٩ يوليو</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">213ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">214 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الهنعة؛ كثر في النخل الرطب والمنعة.»</div>
+          </article>
+        
+          <article class="card " data-naw="الذراع">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الذراع</h3>
+                <span class="badge ">الصيف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٩ يوليو</strong> — النهاية: <strong>١١ أغسطس</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">226ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">227 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع الذراع؛ قلّ في الظل الاتساع.»</div>
+          </article>
+        
+          <article class="card " data-naw="النثرة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء النثرة</h3>
+                <span class="badge ">الصيف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١١ أغسطس</strong> — النهاية: <strong>٢٤ أغسطس</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">239ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">240 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت النثرة؛ جفّت الغدرة، وكثرت البسرة.»</div>
+          </article>
+        
+          <article class="card " data-naw="الطرفة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الطرفة</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٤ أغسطس</strong> — النهاية: <strong>٦ سبتمبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">252ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">253 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الطرفة؛ طاب الليل وطال حرفه.»</div>
+          </article>
+        
+          <article class="card " data-naw="الجبهة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الجبهة</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٦ سبتمبر</strong> — النهاية: <strong>٢٠ سبتمبر</strong> (14 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">265ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">266 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الجبهة؛ اعتدل الجو في الغبشة.»</div>
+          </article>
+        
+          <article class="card " data-naw="الزبرة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الزبرة</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٠ سبتمبر</strong> — النهاية: <strong>٣ أكتوبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">279ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">280 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الزبرة؛ أقبلت الخبرة، وزال الغبرة.»</div>
+          </article>
+        
+          <article class="card " data-naw="الصرفة">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الصرفة</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٣ أكتوبر</strong> — النهاية: <strong>١٦ أكتوبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">292ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">293 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الصرفة؛ انصرف الحر في كل غرفة.»</div>
+          </article>
+        
+          <article class="card " data-naw="العواء">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء العواء</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١٦ أكتوبر</strong> — النهاية: <strong>٢٩ أكتوبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">305ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">306 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت العواء؛ برد الماء، وطاب الهواء.»</div>
+          </article>
+        
+          <article class="card " data-naw="السماك">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء السماك</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٩ أكتوبر</strong> — النهاية: <strong>١١ نوفمبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">318ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">319 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع السماك؛ سالت الأودية بذاك.»</div>
+          </article>
+        
+          <article class="card " data-naw="الغفر">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الغفر</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>١١ نوفمبر</strong> — النهاية: <strong>٢٤ نوفمبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">331ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">332 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلع الغفر؛ غفر الله ما سلف من الفقر.»</div>
+          </article>
+        
+          <article class="card " data-naw="الزبانا">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء الزبانا</h3>
+                <span class="badge ">الخريف</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>٢٤ نوفمبر</strong> — النهاية: <strong>٧ ديسمبر</strong> (13 أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>متبقي لدخوله: <span class="countdown-mono">344ي : 12س : 07د : 50ث</span></span>
+              <span class="days-pill">345 يوم</span>
+            </div>
+            <div class="proverb-quote">«إذا طلعت الزبانا؛ بردت الأبدان، وحان الأوان.»</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-durur" class="hidden">
+        <h2 class="section-title">الدرور الموسمية والعد التنازلي المباشر</h2>
+        <div class="grid-cards" id="dururGrid"></div>
+      </section>
+
+      <section id="tab-seasons" class="hidden">
+        <h2 class="section-title">فصول السنة الأربعة وخصائصها الفلكية</h2>
+        <div class="grid-cards" id="seasonsGrid"></div>
+      </section>
+
+      <section id="tab-proverbs" class="hidden">
+        <h2 class="section-title">ديوان الأمثال والمأثورات العربية في الأنواء</h2>
+        <div class="grid-cards" id="proverbsGrid"></div>
+      </section>
+    </main>
+
+    <footer>
+      تطبيق فصول السنة والدرور والأنواء الفلكية — حقوق النسخ محفوظه عبدالمجيد الفوزان (PWA)
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size:1.25rem;font-weight:800;"></h3>
+        <button class="close-btn" id="closeModal" aria-label="إغلاق">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const SEASONS_DATA = [
+      {
+        id: 'winter',
+        name: 'الشتاء',
+        period: '21 ديسمبر – 19 مارس',
+        startMonth: 12, startDay: 21,
+        solstice: 'الانقلاب الشتوي (أقصر نهار وأطول ليل في نصف الكرة الشمالي)',
+        tilt: 'ميل محور الأرض بعيداً عن الشمس بزاوية 23.5°',
+        climate: 'انخفاض درجات الحرارة، تكاثر السحب والأمطار، وتكون الصقيع في المناطق الباردة.',
+        nature: 'سكون عصارة كثير من الأشجار، اخضرار الأعشاب بعد الغيث، وتفتح أزهار الشتاء.',
+        activities: 'الاستعداد للغيث، العناية بالمحاصيل الشتوية، والدفء وحفظ الطاقة.'
+      },
+      {
+        id: 'spring',
+        name: 'الربيع',
+        period: '20 مارس – 20 يونيو',
+        startMonth: 3, startDay: 20,
+        solstice: 'الاعتدال الربيعي (تساوي الليل والنهار تقريباً وتزايد النهار)',
+        tilt: 'اتجاه نصف الكرة الشمالي تدريجياً نحو الشمس بميل 23.5°',
+        climate: 'اعتدال الأجواء وتقلب الرياح أحياناً بين الدفء والنسائم الباردة.',
+        nature: 'تورّق الأشجار، ازدهار المراعي والربيع، وتجدد الحياة الفطرية.',
+        activities: 'متابعة المراعي، رعاية النحل والماشية، وجني ثمار الربيع.'
+      },
+      {
+        id: 'summer',
+        name: 'الصيف',
+        period: '21 يونيو – 22 سبتمبر',
+        startMonth: 6, startDay: 21,
+        solstice: 'الانقلاب الصيفي (أطول نهار وأقصر ليل في نصف الكرة الشمالي)',
+        tilt: 'أقصى ميل لنصف الكرة الشمالي نحو الشمس بزاوية 23.5°',
+        climate: 'ارتفاع درجات الحرارة، سطوع الشمس لفترات طويلة، ونشاط الرياح الموسمية أو السموم في بعض المناطق.',
+        nature: 'نضج الثمار الصيفية كالنخيل والكروم، وزيادة التبخر وجفاف الأعشاب الحولية.',
+        activities: 'ري المزروعات بانتظام، حصاد المحاصيل الصيفية، والبحث عن الظل والبرودة.'
+      },
+      {
+        id: 'autumn',
+        name: 'الخريف',
+        period: '23 سبتمبر – 20 ديسمبر',
+        startMonth: 9, startDay: 23,
+        solstice: 'الاعتدال الخريفي (تساوي الليل والنهار وتزايد طول الليل)',
+        tilt: 'ابتعاد نصف الكرة الشمالي تدريجياً عن الشمس بميل 23.5°',
+        climate: 'تلطّف حرارة النهار وبرودة الليل، وبداية تهيؤ الغلاف الجوي لمنخفضات الوسم.',
+        nature: 'اصفرار وتساقط أوراق بعض الأشجار، وبداية تباشير الخريف وطيور العبور.',
+        activities: 'تهيئة التربة للزراعة، جني المحاصيل المتأخرة، وترقب أنواء الوسم.'
+      }
+    ];
+
+    const DURUR_DATA = [
+      {
+        name: 'الوسم',
+        season: 'autumn',
+        startMonth: 10, startDay: 16, days: 52,
+        summary: 'أول مواسم الأمطار النافعة التي يُوسم بها وجه الأرض بالخضرة والعشب.',
+        proverb: 'إذا طلع الوسم فاحفظ مالك وأصلح حالك.',
+        meaning: 'أهمية الاستعداد للبرد والغيث، فمطر الوسم ينبت الكمأة والربيع الطيب.'
+      },
+      {
+        name: 'المربعانية',
+        season: 'winter',
+        startMonth: 12, startDay: 7, days: 40,
+        summary: 'أربعون يوماً تبدأ مع دخول نوء الإكليل وتشتد فيها برودة الليالي.',
+        proverb: 'المربعانية أربعون: عشرون منها برد، وعشرون برد ومطر.',
+        meaning: 'وصف لتدرج البرودة والرطوبة خلال أيام المربعانية الأربعين.'
+      },
+      {
+        name: 'الشبط',
+        season: 'winter',
+        startMonth: 1, startDay: 16, days: 26,
+        summary: 'موسم البرد القارس والرياح النشطة وتقلبات الشتاء الحادة.',
+        proverb: 'الشبط؛ مبرّك القيظ ومحرّق الرويض.',
+        meaning: 'شدة لفحات برده وتأثيره القوي على النبات والحيوان والناس.'
+      },
+      {
+        name: 'العقارب',
+        season: 'winter',
+        startMonth: 2, startDay: 11, days: 39,
+        summary: 'ثلاث عقارب (عقرب الدم، عقرب الدسم، عقرب السم) تتراجع بعدها قسوة الشتاء.',
+        proverb: 'إذا طلعت العقرب فاحذر لسعتها ولا تأمن غدرها.',
+        meaning: 'تحذير من نوبات البرد المفاجئة المتأخرة رغم قرب الدفء.'
+      },
+      {
+        name: 'الحميمين',
+        season: 'spring',
+        startMonth: 3, startDay: 22, days: 26,
+        summary: 'حميم الأول وحميم الثاني، بداية دفء الربيع وتفتح الأزهار.',
+        proverb: 'في الحميمين يطيب الهجير وتدب الحياة في الشجر.',
+        meaning: 'ارتفاع طفيف في الحرارة يوقظ البراعم ويزيل بقايا جمود الشتاء.'
+      },
+      {
+        name: 'الذراعين',
+        season: 'spring',
+        startMonth: 4, startDay: 17, days: 26,
+        summary: 'موسم ربيعي معتدل يكثر فيه العشب وتنشط فيه الرياح المعتدلة.',
+        proverb: 'الذراعان؛ يمدان الظل ويطيب فيهما المرعى.',
+        meaning: 'اتساع الظلال ووفرة الكلأ للماشية في أواخر الربيع.'
+      },
+      {
+        name: 'الثريا',
+        season: 'spring',
+        startMonth: 5, startDay: 13, days: 13,
+        summary: 'نجم معروف في التراث العربي، يبدأ معه انتقال الأجواء نحو الصيف.',
+        proverb: 'إذا طلعت الثريا غدوة فلا تعودن مريضاً ولا تأمن قوياً.',
+        meaning: 'مأثور عربي قديم يربط طالع الثريا الفجري بتغير الأحوال وشدة الحر.'
+      },
+      {
+        name: 'التويبع',
+        season: 'spring',
+        startMonth: 5, startDay: 26, days: 13,
+        summary: 'يُتبع الثريا في الطلوع، وتتصاعد معه حرارة النهار تدريجياً.',
+        proverb: 'التويبع يتبع الثريا بالحر والضوء.',
+        meaning: 'استمرار تصاعد الحرارة والسطوع الشمسي مع اقتراب الصيف الفلكي.'
+      },
+      {
+        name: 'الجوزاء',
+        season: 'summer',
+        startMonth: 6, startDay: 8, days: 26,
+        summary: 'موسم صيفي حار تتعامد فيه الشمس وتطول فيه ساعات النهار.',
+        proverb: 'في الجوزاء توقد الحصى وتنضج الثمار.',
+        meaning: 'بلوغ الحرارة ذروتها الصيفية ونضوج المحاصيل الصيفية.'
+      },
+      {
+        name: 'المرزم',
+        season: 'summer',
+        startMonth: 7, startDay: 4, days: 13,
+        summary: 'من أشد فترات الصيف حرارة ورطوبة في المناطق الساحلية وسموماً في الداخل.',
+        proverb: 'إذا طلع المرزم فلا تقيلن إلا في مكنون.',
+        meaning: 'الدعوة إلى الاحتماء من حرارة الظهيرة الشديدة في أماكن محمية.'
+      },
+      {
+        name: 'الكليبين',
+        season: 'summer',
+        startMonth: 7, startDay: 17, days: 26,
+        summary: 'فترة قيظ شديدة تستمر فيها الحرارة المرتفعة قبل انكسارها.',
+        proverb: 'الكليبان؛ يغلي فيهما الماء في القربة.',
+        meaning: 'كناية عربية عن شدة حر الصيف وارتفاع درجات الحرارة.'
+      },
+      {
+        name: 'سهيل',
+        season: 'autumn',
+        startMonth: 8, startDay: 24, days: 53,
+        summary: 'نجم سهيل اليماني الذي يبشّر بانكسار حرارة الصيف وتلطف الليل.',
+        proverb: 'إذا طلع سهيل؛ لا تأمن السيل، ويبرد آخر الليل.',
+        meaning: 'بداية برودة آخر الليل وتهيؤ الأجواء لتقلبات الخريف والأمطار.'
+      }
+    ];
+
+    const ANWA_DATA = [
+      {
+        name: 'الإكليل',
+        season: 'winter',
+        startMonth: 12, startDay: 7, days: 13,
+        weather: 'بداية المربعانية واشتداد برودة الليل مع احتمالات الأمطار.',
+        proverb: 'إذا طلع الإكليل؛ هاجت الفحول، وشالت الشول، وأنفقت الخيل.',
+        meaning: 'دخول البرد الشتوي الذي يحرك الإبل والخيول ويستدعي العناية بها.'
+      },
+      {
+        name: 'القلب',
+        season: 'winter',
+        startMonth: 12, startDay: 20, days: 13,
+        weather: 'يتزامن مع الانقلاب الشتوي وأطول ليالي السنة وبرودة واضحة.',
+        proverb: 'إذا طلع القلب؛ حال الكلب، وكثر الكرب، وامتنع الشرب.',
+        meaning: 'اشتداد البرد وقسوته على الحيوان وصعوبة التنقل في ذروة الشتاء.'
+      },
+      {
+        name: 'الشولة',
+        season: 'winter',
+        startMonth: 1, startDay: 2, days: 13,
+        weather: 'برد شديد ورياح شمالية باردة وتكاثر الغيوم الممطرة.',
+        proverb: 'إذا طلعت الشولة؛ طال الليل في كل دولة، وعجّت منها الإبل جولة.',
+        meaning: 'طول الليل في الشتاء وضجيج الإبل من البرد والرياح.'
+      },
+      {
+        name: 'النعايم',
+        season: 'winter',
+        startMonth: 1, startDay: 15, days: 13,
+        weather: 'نهاية المربعانية وبداية الشبط، برد قارس وتقلبات جوية نشطة.',
+        proverb: 'إذا طلعت النعايم؛ ابيضّت البهائم من الصقيع، وقصر النهار.',
+        meaning: 'ظهور الصقيع الأبيض على الأرض والبهائم مع شدة البرد.'
+      },
+      {
+        name: 'البلدة',
+        season: 'winter',
+        startMonth: 1, startDay: 28, days: 13,
+        weather: 'ذروة برد الشبط ورياح نشطة مع فرص للأمطار.',
+        proverb: 'إذا طلعت البلدة؛ أكلت الجعدة، وقامت القعدة.',
+        meaning: 'رعي الماشية لنبات الجعدة وتجمع الناس حول الدفء.'
+      },
+      {
+        name: 'سعد الذابح',
+        season: 'winter',
+        startMonth: 2, startDay: 10, days: 13,
+        weather: 'بداية السعود وبداية تراجع حدة البرد مع بقاء نسمات باردة.',
+        proverb: 'إذا طلع سعد الذابح؛ حمى أهله النابح، ونبه السارح.',
+        meaning: 'حماية الديار والماشية وتنبيه السائرين ليلاً مع تغير الأجواء.'
+      },
+      {
+        name: 'سعد بلع',
+        season: 'winter',
+        startMonth: 2, startDay: 23, days: 13,
+        weather: 'أجواء متقلبة بين الدفء النسبي والبرودة وتجدد السحب.',
+        proverb: 'إذا طلع سعد بلع؛ لم يبق في الأرض شيء إلا ابتلع.',
+        meaning: 'تشرب الأرض لماء المطر وابتلاعها له لإنبات الربيع.'
+      },
+      {
+        name: 'سعد السعود',
+        season: 'spring',
+        startMonth: 3, startDay: 8, days: 13,
+        weather: 'اعتدال ملحوظ في النهار واخضرار الأرض وظهور الربيع.',
+        proverb: 'إذا طلع سعد السعود؛ لانت الجلود، وذاب كل جليد، وفرح كل سعيد.',
+        meaning: 'انكسار الجمود والبرد وفرحة الناس بتحسن الطقس وظهور العشب.'
+      },
+      {
+        name: 'سعد الأخبية',
+        season: 'spring',
+        startMonth: 3, startDay: 21, days: 13,
+        weather: 'بداية الربيع الفلكي وخروج الهوام ودفء الأجواء.',
+        proverb: 'إذا طلع سعد الأخبية؛ خرجت الحيات من الأجبية.',
+        meaning: 'دفء التربة وخروج الزواحف والحشرات من مخابئها مع حلول الربيع.'
+      },
+      {
+        name: 'المقدم',
+        season: 'spring',
+        startMonth: 4, startDay: 3, days: 13,
+        weather: 'أجواء ربيعية لطيفة وأمطار ربيعية متفرقة.',
+        proverb: 'إذا طلع المقدم؛ كثر في البادية المقدم.',
+        meaning: 'وفرة القادمين والمسافرين والمراعي الخصبة في الربيع.'
+      },
+      {
+        name: 'المؤخر',
+        season: 'spring',
+        startMonth: 4, startDay: 16, days: 13,
+        weather: 'اعتدال الربيع وتزايد نمو النباتات والحشائش.',
+        proverb: 'إذا طلع المؤخر؛ تأخر من كان متأخراً.',
+        meaning: 'اكتمال مظاهر الربيع وتأخر من لم يبادر بالرحيل أو الزراعة.'
+      },
+      {
+        name: 'الرشا',
+        season: 'spring',
+        startMonth: 4, startDay: 29, days: 13,
+        weather: 'نهاية الربيع وبداية ارتفاع الحرارة في فترات الظهيرة.',
+        proverb: 'إذا طلع الرشا؛ مدّت النخلة الحشا.',
+        meaning: 'امتداد سعف النخيل ونموها مع دفء الجو.'
+      },
+      {
+        name: 'الشرطين',
+        season: 'spring',
+        startMonth: 5, startDay: 12, days: 13,
+        weather: 'موسم الثريا وبداية ميلان الأجواء نحو حرارة الصيف.',
+        proverb: 'إذا طلع الشرطان؛ طاب الزمان، وأمن الإنسان.',
+        meaning: 'طيب الأجواء واستقرار الأحوال قبل اشتداد حر الصيف.'
+      },
+      {
+        name: 'البطين',
+        season: 'spring',
+        startMonth: 5, startDay: 25, days: 13,
+        weather: 'تصاعد درجات الحرارة نهاراً وبقاء الليل معتدلاً نسبياً.',
+        proverb: 'إذا طلع البطين؛ اشتد الحر والأنين.',
+        meaning: 'بداية اشتداد الحرارة وتأثر الكائنات بزيادة القيظ.'
+      },
+      {
+        name: 'الثريا',
+        season: 'summer',
+        startMonth: 6, startDay: 7, days: 13,
+        weather: 'بداية الصيف الحار وطول ساعات النهار.',
+        proverb: 'إذا طلعت الثريا؛ لم يبق في الأرض عود أخضر إلا ذوى.',
+        meaning: 'جفاف النباتات الحولية واشتداد حرارة الشمس.'
+      },
+      {
+        name: 'الدبران',
+        season: 'summer',
+        startMonth: 6, startDay: 20, days: 13,
+        weather: 'يتزامن مع الانقلاب الصيفي وارتفاع الحرارة نهاراً.',
+        proverb: 'إذا طلع الدبران؛ توقدت الحصى بالظهران.',
+        meaning: 'شدة حرارة الشمس على الحصى والرمال وقت الظهيرة.'
+      },
+      {
+        name: 'الهقعة',
+        season: 'summer',
+        startMonth: 7, startDay: 3, days: 13,
+        weather: 'ذروة الصيف ورياح حارة ونشاط الغبار أحياناً.',
+        proverb: 'إذا طلعت الهقعة؛ هبّت الرياح اللفّاعة.',
+        meaning: 'هبوب الرياح الحارة التي تلفح الوجوه في منتصف الصيف.'
+      },
+      {
+        name: 'الهنعة',
+        season: 'summer',
+        startMonth: 7, startDay: 16, days: 13,
+        weather: 'حرارة صيفية مرتفعة ونضج الثمار الصيفية.',
+        proverb: 'إذا طلعت الهنعة؛ كثر في النخل الرطب والمنعة.',
+        meaning: 'نضج ثمار النخيل وتوفر الخيرات الصيفية.'
+      },
+      {
+        name: 'الذراع',
+        season: 'summer',
+        startMonth: 7, startDay: 29, days: 13,
+        weather: 'استمرار القيظ وارتفاع الحرارة نهاراً.',
+        proverb: 'إذا طلع الذراع؛ قلّ في الظل الاتساع.',
+        meaning: 'قصر الظلال وقت الظهيرة لارتفاع الشمس في كبد السماء.'
+      },
+      {
+        name: 'النثرة',
+        season: 'summer',
+        startMonth: 8, startDay: 11, days: 13,
+        weather: 'أواخر القيظ وبداية تباشير تراجع الحرارة ليلاً.',
+        proverb: 'إذا طلعت النثرة؛ جفّت الغدرة، وكثرت البسرة.',
+        meaning: 'جفاف المياه السطحية مع نضج البسر في النخيل.'
+      },
+      {
+        name: 'الطرفة',
+        season: 'autumn',
+        startMonth: 8, startDay: 24, days: 13,
+        weather: 'بداية موسم سهيل وتلطف نسائم الليل تدريجياً.',
+        proverb: 'إذا طلعت الطرفة؛ طاب الليل وطال حرفه.',
+        meaning: 'تحسن أجواء الليل وتغير إيقاع الطقس نحو الخريف.'
+      },
+      {
+        name: 'الجبهة',
+        season: 'autumn',
+        startMonth: 9, startDay: 6, days: 14,
+        weather: 'نوء مدته 14 يوماً، يعتدل فيه الجو في ساعات الليل والصباح الباكر.',
+        proverb: 'إذا طلعت الجبهة؛ اعتدل الجو في الغبشة.',
+        meaning: 'لطافة الهواء في الصباح الباكر مع استمرار بعض حرارة النهار.'
+      },
+      {
+        name: 'الزبرة',
+        season: 'autumn',
+        startMonth: 9, startDay: 20, days: 13,
+        weather: 'تزامن الاعتدال الخريفي واعتدال الطقس وتهيئة التربة.',
+        proverb: 'إذا طلعت الزبرة؛ أقبلت الخبرة، وزال الغبرة.',
+        meaning: 'وضوح الرؤية وتراجع العوالق الترابية وبداية الأجواء الخريفية.'
+      },
+      {
+        name: 'الصرفة',
+        season: 'autumn',
+        startMonth: 10, startDay: 3, days: 13,
+        weather: 'انصراف الحر الشديد وبداية برودة الليل.',
+        proverb: 'إذا طلعت الصرفة؛ انصرف الحر في كل غرفة.',
+        meaning: 'انصراف حرارة الصيف وبداية برودة المساء.'
+      },
+      {
+        name: 'العواء',
+        season: 'autumn',
+        startMonth: 10, startDay: 16, days: 13,
+        weather: 'بداية الوسم وفرص الأمطار الخريفية المبكرة.',
+        proverb: 'إذا طلعت العواء؛ برد الماء، وطاب الهواء.',
+        meaning: 'برودة الماء وتنقية الهواء مع دخول موسم الوسم.'
+      },
+      {
+        name: 'السماك',
+        season: 'autumn',
+        startMonth: 10, startDay: 29, days: 13,
+        weather: 'استمرار الوسم وتكاثر السحب والأمطار النافعة.',
+        proverb: 'إذا طلع السماك؛ سالت الأودية بذاك.',
+        meaning: 'جريان الأودية والشعاب بفعل أمطار الوسم.'
+      },
+      {
+        name: 'الغفر',
+        season: 'autumn',
+        startMonth: 11, startDay: 11, days: 13,
+        weather: 'موسم الوسم واخضرار بدايات الأرض وازدياد برودة الليل.',
+        proverb: 'إذا طلع الغفر؛ غفر الله ما سلف من الفقر.',
+        meaning: 'استبشار العرب بالغيث والبركة والنماء في موسم الوسم.'
+      },
+      {
+        name: 'الزبانا',
+        season: 'autumn',
+        startMonth: 11, startDay: 24, days: 13,
+        weather: 'نهاية الخريف وبداية الاستعداد لمربعانية الشتاء.',
+        proverb: 'إذا طلعت الزبانا؛ بردت الأبدان، وحان الأوان.',
+        meaning: 'بداية الإحساس بالبرد الشتوي وحلول وقت الاستعداد للشتاء.'
+      }
+    ];
+
+    function getCycleOccurrence(startMonth, startDay, durationDays, now = new Date()) {
+      const year = now.getFullYear();
+      const candidates = [year - 1, year, year + 1].map(y => {
+        const start = new Date(y, startMonth - 1, startDay, 0, 0, 0, 0);
+        const end = new Date(start.getTime() + durationDays * 24 * 60 * 60 * 1000);
+        return { start, end };
+      });
+
+      const active = candidates.find(c => now >= c.start && now < c.end);
+      if (active) {
+        const remainingMs = active.end - now;
+        const elapsedMs = now - active.start;
+        const pct = Math.min(100, Math.max(0, (elapsedMs / (active.end - active.start)) * 100));
+        return {
+          status: 'active',
+          start: active.start,
+          end: active.end,
+          remainingMs,
+          remainingDays: Math.ceil(remainingMs / (1000 * 60 * 60 * 24)),
+          progressPct: pct
+        };
+      }
+
+      const upcoming = candidates
+        .filter(c => c.start > now)
+        .sort((a, b) => a.start - b.start)[0];
+
+      const diffMs = upcoming.start - now;
+      return {
+        status: 'upcoming',
+        start: upcoming.start,
+        end: upcoming.end,
+        remainingMs: diffMs,
+        remainingDays: Math.ceil(diffMs / (1000 * 60 * 60 * 24)),
+        progressPct: 0
+      };
+    }
+
+    function formatCountdown(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return `${days}ي : ${pad(hours)}س : ${pad(minutes)}د : ${pad(seconds)}ث`;
+    }
+
+    function formatDateAr(date) {
+      return date.toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' });
+    }
+
+    let currentTab = 'anwa';
+    let currentSeasonFilter = 'all';
+    let searchQuery = '';
+
+    function matchesFilter(itemSeason, textBlob) {
+      const seasonOk = currentSeasonFilter === 'all' || itemSeason === currentSeasonFilter;
+      const q = searchQuery.trim().toLowerCase();
+      const searchOk = !q || textBlob.toLowerCase().includes(q);
+      return seasonOk && searchOk;
+    }
+
+    function openDetailModal(title, blocks) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = blocks.map(b => `
+        <div class="detail-block">
+          <div class="detail-label">${b.label}</div>
+          <div>${b.value}</div>
+        </div>
+      `).join('');
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.remove('open');
+    });
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target.id === 'detailModal') e.currentTarget.classList.remove('open');
+    });
+
+    function renderLiveTracker(now) {
+      const activeNaw = ANWA_DATA.map(n => ({ ...n, occ: getCycleOccurrence(n.startMonth, n.startDay, n.days, now) }))
+        .find(x => x.occ.status === 'active') || ANWA_DATA[0];
+
+      const nextNaw = ANWA_DATA.map(n => ({ ...n, occ: getCycleOccurrence(n.startMonth, n.startDay, n.days, now) }))
+        .filter(x => x.occ.status === 'upcoming')
+        .sort((a, b) => a.occ.start - b.occ.start)[0];
+
+      const shabat = DURUR_DATA.find(d => d.name === 'الشبط');
+      const shabatOcc = getCycleOccurrence(shabat.startMonth, shabat.startDay, shabat.days, now);
+
+      document.getElementById('liveTracker').innerHTML = `
+        <div class="tracker-card">
+          <div class="tracker-label">النوء النشط حالياً</div>
+          <div class="tracker-value">نوء ${activeNaw.name}</div>
+          <div class="tracker-sub">ينتهي خلال: <span class="countdown-mono">${formatCountdown(activeNaw.occ.remainingMs)}</span></div>
+        </div>
+        <div class="tracker-card">
+          <div class="tracker-label">النوء القادم</div>
+          <div class="tracker-value">نوء ${nextNaw.name} (${formatDateAr(nextNaw.occ.start)})</div>
+          <div class="tracker-sub">متبقي للدخول: <span class="countdown-mono">${formatCountdown(nextNaw.occ.remainingMs)}</span> (${nextNaw.occ.remainingDays} يوم)</div>
+        </div>
+        <div class="tracker-card">
+          <div class="tracker-label">العد التنازلي لدخول الشبط</div>
+          <div class="tracker-value">${shabatOcc.status === 'active' ? 'الشبط جارٍ حالياً' : formatDateAr(shabatOcc.start)}</div>
+          <div class="tracker-sub">${shabatOcc.status === 'active' ? 'ينتهي خلال: ' : 'متبقي للدخول: '}<span class="countdown-mono">${formatCountdown(shabatOcc.remainingMs)}</span> (${shabatOcc.remainingDays} يوم)</div>
+        </div>
+      `;
+    }
+
+    function renderAnwa(now) {
+      const grid = document.getElementById('anwaGrid');
+      const filtered = ANWA_DATA.filter(n => matchesFilter(n.season, `${n.name} ${n.weather} ${n.proverb} ${n.meaning}`));
+      grid.innerHTML = filtered.map(n => {
+        const occ = getCycleOccurrence(n.startMonth, n.startDay, n.days, now);
+        const isActive = occ.status === 'active';
+        const labelText = isActive ? 'متبقي على انتهائه' : 'متبقي لدخوله';
+        return `
+          <article class="card ${isActive ? 'active-now' : ''}" data-naw="${n.name}">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">نوء ${n.name}</h3>
+                <span class="badge ${isActive ? 'active-badge' : ''}">${isActive ? 'نشط الآن' : seasonNameAr(n.season)}</span>
+              </div>
+              <div class="meta-line">الدخول: <strong>${formatDateAr(occ.start)}</strong> — النهاية: <strong>${formatDateAr(occ.end)}</strong> (${n.days} أيام)</div>
+            </div>
+            <div class="countdown-box">
+              <span>${labelText}: <span class="countdown-mono">${formatCountdown(occ.remainingMs)}</span></span>
+              <span class="days-pill">${occ.remainingDays} يوم</span>
+            </div>
+            <div class="proverb-quote">«${n.proverb}»</div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.card').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = ANWA_DATA.find(x => x.name === el.dataset.naw);
+          const occ = getCycleOccurrence(item.startMonth, item.startDay, item.days, new Date());
+          openDetailModal(`نوء ${item.name}`, [
+            { label: 'الفصل والمدة', value: `${seasonNameAr(item.season)} — ${item.days} يوماً (${formatDateAr(occ.start)} إلى ${formatDateAr(occ.end)})` },
+            { label: 'العد التنازلي المباشر', value: `<span class="countdown-mono">${formatCountdown(occ.remainingMs)}</span> (المتبقي بالأيام: ${occ.remainingDays} يوم)` },
+            { label: 'الخصائص الجوية والموسمية', value: item.weather },
+            { label: 'المثل العربي المأثور', value: `<strong>«${item.proverb}»</strong>` },
+            { label: 'شرح المثل ودلالته', value: item.meaning }
+          ]);
+        });
+      });
+    }
+
+    function renderDurur(now) {
+      const grid = document.getElementById('dururGrid');
+      const filtered = DURUR_DATA.filter(d => matchesFilter(d.season, `${d.name} ${d.summary} ${d.proverb} ${d.meaning}`));
+      grid.innerHTML = filtered.map(d => {
+        const occ = getCycleOccurrence(d.startMonth, d.startDay, d.days, now);
+        const isActive = occ.status === 'active';
+        return `
+          <article class="card ${isActive ? 'active-now' : ''}" data-dur="${d.name}">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title">در ${d.name}</h3>
+                <span class="badge ${isActive ? 'active-badge' : ''}">${isActive ? 'جارٍ الآن' : seasonNameAr(d.season)}</span>
+              </div>
+              <div class="meta-line">البداية: <strong>${formatDateAr(occ.start)}</strong> — المدة: <strong>${d.days} يوماً</strong></div>
+              <p class="meta-line" style="margin-top:6px;">${d.summary}</p>
+            </div>
+            <div class="countdown-box">
+              <span>${isActive ? 'ينتهي خلال' : 'متبقي لدخوله'}: <span class="countdown-mono">${formatCountdown(occ.remainingMs)}</span></span>
+              <span class="days-pill">${occ.remainingDays} يوم</span>
+            </div>
+            <div class="proverb-quote">«${d.proverb}»</div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.card').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = DURUR_DATA.find(x => x.name === el.dataset.dur);
+          const occ = getCycleOccurrence(item.startMonth, item.startDay, item.days, new Date());
+          openDetailModal(`در ${item.name}`, [
+            { label: 'الفصل والمدة', value: `${seasonNameAr(item.season)} — ${item.days} يوماً (يبدأ ${formatDateAr(occ.start)})` },
+            { label: 'العد التنازلي', value: `<span class="countdown-mono">${formatCountdown(occ.remainingMs)}</span> (${occ.remainingDays} يوم)` },
+            { label: 'الوصف الموسمي', value: item.summary },
+            { label: 'المثل / القول المأثور', value: `<strong>«${item.proverb}»</strong>` },
+            { label: 'الشرح والمعنى', value: item.meaning }
+          ]);
+        });
+      });
+    }
+
+    function renderSeasons() {
+      const grid = document.getElementById('seasonsGrid');
+      const filtered = SEASONS_DATA.filter(s => matchesFilter(s.id, `${s.name} ${s.climate} ${s.nature} ${s.activities}`));
+      grid.innerHTML = filtered.map(s => `
+        <article class="card" data-season-card="${s.id}">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">فصل ${s.name}</h3>
+              <span class="badge">${s.period}</span>
+            </div>
+            <p class="meta-line" style="margin-top:8px;"><strong>الظاهرة الفلكية:</strong> ${s.solstice}</p>
+            <p class="meta-line" style="margin-top:6px;"><strong>المناخ:</strong> ${s.climate}</p>
+          </div>
+          <div class="meta-line" style="color:var(--accent);font-weight:700;">اضغط لاستعراض التفاصيل الكاملة وتفعيل إضاءة الفصل</div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.card').forEach(el => {
+        el.addEventListener('click', () => {
+          const s = SEASONS_DATA.find(x => x.id === el.dataset.seasonCard);
+          setTheme(s.id);
+          openDetailModal(`فصل ${s.name}`, [
+            { label: 'الفترة الزمنية', value: s.period },
+            { label: 'الظاهرة الفلكية', value: s.solstice },
+            { label: 'ميل محور الأرض', value: s.tilt },
+            { label: 'الخصائص المناخية', value: s.climate },
+            { label: 'مظاهر الطبيعة', value: s.nature },
+            { label: 'الأعمال والأنشطة الموسمية', value: s.activities }
+          ]);
+        });
+      });
+    }
+
+    function renderProverbs() {
+      const grid = document.getElementById('proverbsGrid');
+      const allItems = [
+        ...ANWA_DATA.map(n => ({ title: `نوء ${n.name}`, season: n.season, proverb: n.proverb, meaning: n.meaning, sub: `موعد الدخول: ${n.startDay}/${n.startMonth}` })),
+        ...DURUR_DATA.map(d => ({ title: `در ${d.name}`, season: d.season, proverb: d.proverb, meaning: d.meaning, sub: `موسم ${seasonNameAr(d.season)} (${d.days} يوماً)` }))
+      ].filter(p => matchesFilter(p.season, `${p.title} ${p.proverb} ${p.meaning}`));
+
+      grid.innerHTML = allItems.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">${p.title}</h3>
+              <span class="badge">${seasonNameAr(p.season)}</span>
+            </div>
+            <div class="meta-line" style="margin-bottom:8px;">${p.sub}</div>
+            <div class="proverb-quote">«${p.proverb}»</div>
+          </div>
+          <p class="meta-line">${p.meaning}</p>
+        </article>
+      `).join('');
+    }
+
+    function seasonNameAr(id) {
+      return ({ winter: 'الشتاء', spring: 'الربيع', summer: 'الصيف', autumn: 'الخريف' })[id] || id;
+    }
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.theme === theme);
+      });
+    }
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        ['anwa', 'durur', 'seasons', 'proverbs'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== currentTab);
+        });
+        tick();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSeasonFilter = btn.dataset.season;
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        tick();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      tick();
+    });
+
+    function tick() {
+      const now = new Date();
+      renderLiveTracker(now);
+      if (currentTab === 'anwa') renderAnwa(now);
+      else if (currentTab === 'durur') renderDurur(now);
+      else if (currentTab === 'seasons') renderSeasons();
+      else if (currentTab === 'proverbs') renderProverbs();
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+
+
+</body></html>

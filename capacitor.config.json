@@ -1,0 +1,13 @@
+{
+  "appId": "com.seasons.anwa",
+  "appName": "الأنواء وفصول السنة",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "scheme": "الأنواء وفصول السنة",
+    "backgroundColor": "#070b18"
+  },
+  "server": {
+    "iosScheme": "capacitor"
+  }
+}

@@ -1,0 +1,30 @@
+workflows:
+  ios-capacitor-build:
+    name: Build iOS IPA (Capacitor)
+    max_build_duration: 60
+    environment:
+      node: latest
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies and add iOS platform
+        script: |
+          npm install
+          npx cap add ios || true
+          npx cap sync ios
+      - name: Copy App Icon
+        script: |
+          ICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
+          if [ -d "$ICON_DIR" ] && [ -f "AppIcon-1024.png" ]; then
+            cp AppIcon-1024.png "$ICON_DIR/AppIcon-512@2x.png"
+          fi
+      - name: Build unsigned IPA for Sideloading (AltStore / Sideloadly)
+        script: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath $CM_BUILD_DIR/App.xcarchive archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -r $CM_BUILD_DIR/App.xcarchive/Products/Applications/App.app Payload/
+          zip -r $CM_BUILD_DIR/seasons_anwa.ipa Payload
+    artifacts:
+      - $CM_BUILD_DIR/*.ipa
+      - $CM_BUILD_DIR/*.xcarchive

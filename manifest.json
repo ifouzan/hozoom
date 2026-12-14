@@ -1,0 +1,29 @@
+{
+  "name": "فصول السنة والدرور والأنواء الفلكية",
+  "short_name": "الأنواء والفصول",
+  "description": "تطبيق فصول السنة الأربعة والدرور والأنواء الفلكية الـ 28 مع العد التنازلي المباشر والأمثال العربية.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#0b1021",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "AppIcon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
